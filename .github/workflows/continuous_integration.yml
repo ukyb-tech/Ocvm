@@ -56,7 +56,7 @@ jobs:
         with:
           repository: ukyb-tech/Beylik_v1
           token: ${{ secrets.CROSS_REPO_TOKEN }}
-          ref: ${{ github.event.client_payload.ref }}
+          ref: ${{ github.event.client_payload.sha || github.event.client_payload.ref }}  # The exact commit, even if the branch has moved on
           submodules: recursive
 
       # 1b. Pin the EXACT commit that was requested — if the branch moved between
